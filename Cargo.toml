@@ -1,0 +1,9 @@
+[package]
+name = "gclint"
+version = "0.1.0"
+edition = "2021"
+description = "Lint 3-axis milling G-code against a machine profile before it goes to the machine."
+license = "MIT"
+publish = false
+
+[dependencies]
