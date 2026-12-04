@@ -1,5 +1,7 @@
 # gclint: G-code safety linter
 
+[![ci](https://github.com/andrew-myers-collab/gcode-safety-linter/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/gcode-safety-linter/actions/workflows/ci.yml)
+
 ## Problem
 
 A CNC program can have errors that operators often find only at the machine:
@@ -118,7 +120,30 @@ G18, G19, G93, G95, G55 to G59, M98, `#` variables, and O-words give GC090. Othe
 
 ## Sample output
 
-Pending CI. The CI job writes the real output of the demo and of both samples to the `samples` artifact.
+Real output of `cargo run --quiet -- demo` from the GitHub Actions run of 2026-12-04 (Linux). The CI job also writes it to the `samples` artifact.
+
+```
+== clean.nc ==
+0 finding(s): 0 error(s), 0 warning(s), 0 info
+
+== planted.nc ==
+GC011 error    line 10  G1/G2/G3 move with F unset or F = 0
+GC010 error    line 11  feed 8000.000 is above max_feed 5000.000
+GC012 error    line 13  spindle speed S15000 is above max_spindle 12000
+GC014 error    line 16  G1/G2/G3 move with the spindle off
+GC020 error    line 19  rapid move in XY below safe Z (Z=2.000 < 5.000)
+GC021 warning  line 20  rapid move ends below safe Z (Z=-3.000 < 5.000)
+GC030 error    line 22  X=600.000 is outside the envelope 0.000 to 500.000
+GC061 error    line 25  arc start radius 5.000 and end radius 15.000 differ
+GC062 error    line 26  R arc chord 20.000 is longer than 2|R| = 10.000
+GC041 warning  line 30  cutter compensation G41/G42 still active at M6
+GC042 warning  line 35  canned cycle still active before G0 (no G80)
+GC043 warning  line 37  M6 with the spindle on (no M5 before it)
+GC045 error    line 38  tool T25 is outside the tool range 1-20
+GC090 info     line 39  macro variable (#) is not supported; envelope checks may be wrong from this line on
+GC040 warning  line 40  no M2 or M30 at the end of the program
+15 finding(s): 9 error(s), 5 warning(s), 1 info
+```
 
 The test `tests/cli.rs` requires this (line, rule) list for `samples/planted.nc`:
 
